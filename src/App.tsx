@@ -2,23 +2,26 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Footer from './componentes/footer/Footer';
 import Navbar from './componentes/navbar/Navbar';
 import Home from './pages/home/Home';
+import ListarCategorias from './componentes/categorias/listarcategorias/ListarCategorias';
+import FormCategoria from './componentes/categorias/formcategoria/FormCategoria';
+import DeletarCategoria from './componentes/categorias/deletarcategoria/DeletarCategoria';
 
 function App() {
   return (
     <BrowserRouter>
       <Navbar />
-      
-      {/* Essa div garante que a página tenha um tamanho mínimo, empurrando o Footer para o final da tela */}
       <div className='min-h-[80vh]'>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/categorias" element={<ListarCategorias />} />
+          <Route path="/cadastrar-categoria" element={<FormCategoria />} />
+          <Route path="/editar-categoria/:id" element={<FormCategoria />} />
+          <Route path="/deletar-categoria/:id" element={<DeletarCategoria />} />
         </Routes>
       </div>
-
       <Footer />
     </BrowserRouter>
   );
 }
-
 export default App;
